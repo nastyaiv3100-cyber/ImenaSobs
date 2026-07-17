@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Кошачья грамота: собственные и нарицательные</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+  :root{
+    --pink: #ff8fab;
+    --pink-dark: #ff5c8a;
+    --purple: #a084dc;
+    --purple-dark: #7c5cd8;
+    --cream: #fff6f0;
+    --card: #ffffff;
+    --ink: #4a3a4f;
+    --green: #6fcf97;
+    --red: #ff6b6b;
+    --shadow: 0 10px 25px rgba(160, 132, 220, 0.25);
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    min-height:100vh;
+    font-family:'Nunito', sans-serif;
+    background:
+      radial-gradient(circle at 10% 10%, #ffe3ef 0%, transparent 40%),
+      radial-gradient(circle at 90% 20%, #e6ddff 0%, transparent 45%),
+      linear-gradient(160deg, #fff6f0 0%, #ffeef5 50%, #f1ecff 100%);
+    color: var(--ink);
+    padding: 20px;
+  }
+
+  .app{
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  header{
+    text-align:center;
+    margin-bottom: 18px;
+    position:relative;
+  }
+  .cat-title{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--purple-dark);
+    text-shadow: 2px 2px 0 #fff;
+  }
+  .cat-title .ear{
+    font-size: 34px;
+    animation: wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{ transform: rotate(0deg); }
+    50%{ transform: rotate(-8deg); }
+  }
+  .subtitle{
+    margin-top: 6px;
+    color: #8b7a99;
+    font-weight:700;
+    font-size:14px;
+  }
+
+  /* Paw decorations */
+  .paws{
+    position:absolute;
+    top: -6px;
+    font-size: 20px;
+    opacity:.35;
+  }
+  .paws.left{ left: 0; }
+  .paws.right{ right: 0; }
+
+  /* Mode switcher */
+  .switcher{
+    display:flex;
+    gap:10px;
+    background: rgba(255,255,255,0.6);
+    padding:6px;
+    border-radius:20px;
+    margin-bottom: 22px;
+    box-shadow: var(--shadow);
+  }
+  .switcher button{
+    flex:1;
+    border:none;
+    padding: 14px 10px;
+    border-radius:16px;
+    font-family:inherit;
+    font-weight:800;
+    font-size:16px;
+    cursor:pointer;
+    background: transparent;
+    color: var(--purple-dark);
+    transition: all .25s;
+  }
+  .switcher button.active{
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color:#fff;
+    box-shadow: 0 6px 15px rgba(255,92,138,.35);
+  }
+
+  .panel{
+    display:none;
+    animation: fadeIn .35s ease;
+  }
+  .panel.active{ display:block; }
+  @keyframes fadeIn{
+    from{ opacity:0; transform: translateY(8px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card{
+    background: var(--card);
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 18px;
+    border: 3px solid #ffe1ec;
+  }
+
+  .card h2{
+    margin-top:0;
+    color: var(--purple-dark);
+    font-size: 20px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .rule-cat{
+    display:flex;
+    gap:14px;
+    align-items:flex-start;
+    background: linear-gradient(135deg,#fff0f6,#f3edff);
+    border-radius:18px;
+    padding:16px;
+    margin-bottom:14px;
+  }
+  .rule-cat .emoji{
+    font-size:40px;
+    flex-shrink:0;
+  }
+  .rule-cat p{
+    margin:0;
+    line-height:1.55;
+    font-weight:600;
+  }
+  .rule-cat b{ color: var(--pink-dark); }
+
+  .compare{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+    margin-top: 6px;
+  }
+  .compare .col{
+    border-radius:16px;
+    padding:14px;
+  }
+  .compare .col.common{
+    background: #eaf7ee;
+    border: 2px dashed var(--green);
+  }
+  .compare .col.proper{
+    background: #ffeef2;
+    border: 2px dashed var(--pink-dark);
+  }
+  .compare h3{
+    margin:0 0 8px 0;
+    font-size:15px;
+  }
+  .compare ul{
+    margin:0;
+    padding-left: 18px;
+    font-weight:700;
+    font-size:14px;
+    line-height:1.7;
+  }
+
+  .groups{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top: 10px;
+  }
+  .chip{
+    background: var(--purple);
+    color:#fff;
+    padding: 7px 12px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight:700;
+  }
+
+  .examples-table{
+    width:100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size:14px;
+  }
+  .examples-table th{
+    background: var(--purple);
+    color:#fff;
+    padding:8px;
+    border-radius: 8px 8px 0 0;
+  }
+  .examples-table td{
+    padding: 8px;
+    text-align:center;
+    border-bottom: 1px solid #f0e6f5;
+    font-weight:700;
+  }
+  .examples-table tr:nth-child(even) td{ background:#fbf7ff; }
+
+  .paw-divider{
+    text-align:center;
+    font-size: 20px;
+    opacity:.4;
+    margin: 10px 0;
+    letter-spacing: 12px;
+  }
+
+  /* TEST MODE */
+  .progress-wrap{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom: 16px;
+  }
+  .progress-bar{
+    flex:1;
+    height: 16px;
+    background: #f1e4ff;
+    border-radius: 20px;
+    overflow:hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.08);
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--pink), var(--purple));
+    width:0%;
+    transition: width .4s ease;
+    border-radius: 20px;
+  }
+  .score-badge{
+    background: #fff;
+    border: 2px solid var(--pink);
+    border-radius: 16px;
+    padding: 6px 12px;
+    font-weight:900;
+    color: var(--pink-dark);
+    white-space:nowrap;
+  }
+  .lives{
+    font-size: 18px;
+    letter-spacing: 3px;
+  }
+
+  .quiz-card{
+    background: var(--card);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: var(--shadow);
+    text-align:center;
+    border: 3px solid #ffe1ec;
+    min-height: 260px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+  }
+
+  .quiz-cat{
+    font-size: 46px;
+    margin-bottom: 6px;
+    transition: transform .2s;
+  }
+
+  .quiz-question{
+    font-size: 19px;
+    font-weight:800;
+    color: var(--ink);
+    margin: 10px 0 6px;
+    line-height:1.4;
+  }
+  .quiz-word{
+    display:inline-block;
+    background: #fff0f6;
+    border: 2px solid var(--pink-dark);
+    padding: 10px 22px;
+    border-radius: 14px;
+    font-size: 26px;
+    font-weight:900;
+    color: var(--pink-dark);
+    margin: 10px 0 18px;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:12px;
+  }
+  .options button{
+    font-family:inherit;
+    font-size:16px;
+    font-weight:800;
+    padding: 16px 10px;
+    border-radius: 16px;
+    border: 2px solid var(--purple);
+    background:#fff;
+    color: var(--purple-dark);
+    cursor:pointer;
+    transition: all .2s;
+  }
+  .options button:hover{
+    background: var(--purple);
+    color:#fff;
+    transform: translateY(-2px);
+  }
+  .options button.correct{
+    background: var(--green) !important;
+    border-color: var(--green) !important;
+    color:#fff !important;
+  }
+  .options button.wrong{
+    background: var(--red) !important;
+    border-color: var(--red) !important;
+    color:#fff !important;
+  }
+  .options button:disabled{
+    cursor:default;
+    transform:none;
+  }
+
+  .feedback{
+    min-height: 26px;
+    font-weight:800;
+    margin-top: 10px;
+    font-size: 15px;
+  }
+  .feedback.ok{ color: var(--green); }
+  .feedback.bad{ color: var(--red); }
+
+  .next-btn{
+    margin-top: 14px;
+    align-self:center;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color:#fff;
+    border:none;
+    font-family:inherit;
+    font-weight:900;
+    font-size: 15px;
+    padding: 12px 26px;
+    border-radius: 20px;
+    cursor:pointer;
+    display:none;
+    box-shadow: 0 8px 16px rgba(255,92,138,.35);
+  }
+
+  .result-screen{
+    text-align:center;
+  }
+  .result-screen .big-cat{ font-size: 70px; margin-bottom:10px; }
+  .result-screen h2{ color: var(--purple-dark); font-size:24px; margin: 4px 0; }
+  .result-screen p{ font-weight:700; color:#8b7a99; }
+  .restart-btn{
+    margin-top: 14px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    color:#fff;
+    border:none;
+    font-family:inherit;
+    font-weight:900;
+    font-size: 15px;
+    padding: 14px 30px;
+    border-radius: 20px;
+    cursor:pointer;
+    box-shadow: 0 8px 16px rgba(255,92,138,.35);
+  }
+
+  @media (max-width: 480px){
+    .compare{ grid-template-columns: 1fr; }
+    .cat-title{ font-size: 22px; }
+    .quiz-word{ font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header>
+    <span class="paws left">🐾 🐾</span>
+    <div class="cat-title"><span class="ear">🐱</span> Кошачья грамота</div>
+    <div class="subtitle">Собственные и нарицательные имена существительные</div>
+    <span class="paws right">🐾 🐾</span>
+  </header>
+
+  <div class="switcher">
+    <button id="btnStudy" class="active" onclick="switchMode('study')">📖 Учёба</button>
+    <button id="btnTest" onclick="switchMode('test')">🎯 Проверка</button>
+  </div>
+
+  <!-- ===================== STUDY MODE ===================== -->
+  <div id="studyPanel" class="panel active">
+
+    <div class="card">
+      <h2>😼 Правило от кота-мудреца</h2>
+      <div class="rule-cat">
+        <div class="emoji">😼</div>
+        <p>Мяу! Все имена существительные делятся на два пушистых семейства:
+        <b>нарицательные</b> — это обычные слова, которые называют
+        <b>целую группу</b> одинаковых предметов (кошка, город, река, книга).
+        А ещё есть <b>собственные</b> — они называют
+        <b>один-единственный, особенный</b> предмет: имя, кличку, город, название книги.
+        Собственные имена всегда пишутся с <b>большой буквы</b>!</p>
+      </div>
+
+      <div class="compare">
+        <div class="col common">
+          <h3>🐾 Нарицательные (маленькая буква)</h3>
+          <ul>
+            <li>кошка, город</li>
+            <li>девочка, писатель</li>
+            <li>река, страна</li>
+            <li>журнал, книга</li>
+          </ul>
+        </div>
+        <div class="col proper">
+          <h3>👑 Собственные (Большая буква)</h3>
+          <ul>
+            <li>Мурка, Москва</li>
+            <li>Настя, Пушкин</li>
+            <li>Волга, Россия</li>
+            <li>«Мурзилка», «Муму»</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🐾 Какие бывают собственные имена</h2>
+      <p style="font-weight:600; line-height:1.6;">Собственными именами существительными называют:</p>
+      <div class="groups">
+        <span class="chip">Имена, фамилии, отчества людей</span>
+        <span class="chip">Клички животных</span>
+        <span class="chip">Города, страны, реки, моря</span>
+        <span class="chip">Улицы, площади</span>
+        <span class="chip">Планеты и созвездия</span>
+        <span class="chip">Названия книг, фильмов, журналов (в кавычках)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🐟 Сравни и запомни</h2>
+      <table class="examples-table">
+        <tr><th>Нарицательное</th><th>Собственное</th></tr>
+        <tr><td>котёнок</td><td>Барсик</td></tr>
+        <tr><td>город</td><td>Санкт-Петербург</td></tr>
+        <tr><td>поэт</td><td>Александр Пушкин</td></tr>
+        <tr><td>река</td><td>Волга</td></tr>
+        <tr><td>сказка</td><td>«Красная Шапочка»</td></tr>
+        <tr><td>планета</td><td>Марс</td></tr>
+      </table>
+    </div>
+
+    <div class="paw-divider">🐾 🐾 🐾 🐾 🐾</div>
+
+    <div class="card">
+      <h2>😺 Секрет от кота</h2>
+      <div class="rule-cat">
+        <div class="emoji">😻</div>
+        <p>Чтобы проверить себя, задай вопрос: «Это <b>один особенный</b> предмет
+        или <b>любой из многих</b>?». Если предмет один и особенный — перед тобой
+        собственное имя, пиши с большой буквы. Готов проверить свои знания? Переходи
+        в режим «Проверка»!</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ===================== TEST MODE ===================== -->
+  <div id="testPanel" class="panel">
+
+    <div class="progress-wrap">
+      <div class="lives" id="lives">❤️❤️❤️</div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="score-badge" id="scoreBadge">0 / 0</div>
+    </div>
+
+    <div id="quizArea" class="quiz-card">
+      <div>
+        <div class="quiz-cat" id="quizCat">🐱</div>
+        <div class="quiz-question" id="quizQuestion">Загрузка...</div>
+        <div class="quiz-word" id="quizWord"></div>
+      </div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="next-btn" id="nextBtn" onclick="nextQuestion()">Дальше →</button>
+    </div>
+
+    <div id="resultScreen" class="result-screen quiz-card" style="display:none;">
+      <div class="big-cat" id="resultCat">😻</div>
+      <h2 id="resultTitle">Отлично!</h2>
+      <p id="resultText"></p>
+      <button class="restart-btn" onclick="startQuiz()">🐾 Пройти ещё раз</button>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// ---------- MODE SWITCH ----------
+function switchMode(mode){
+  document.getElementById('studyPanel').classList.toggle('active', mode==='study');
+  document.getElementById('testPanel').classList.toggle('active', mode==='test');
+  document.getElementById('btnStudy').classList.toggle('active', mode==='study');
+  document.getElementById('btnTest').classList.toggle('active', mode==='test');
+  if(mode==='test' && !quizStarted){ startQuiz(); }
+}
+
+// ---------- QUIZ DATA ----------
+// type "classify": слово нужно отнести к нарицательным или собственным
+// type "choice": выбрать правильно написанный вариант
+const QUESTIONS = [
+  {type:'classify', word:'Москва', answer:'Собственное'},
+  {type:'classify', word:'город', answer:'Нарицательное'},
+  {type:'classify', word:'Мурка', answer:'Собственное'},
+  {type:'classify', word:'кошка', answer:'Нарицательное'},
+  {type:'classify', word:'Пушкин', answer:'Собственное'},
+  {type:'classify', word:'писатель', answer:'Нарицательное'},
+  {type:'classify', word:'Волга', answer:'Собственное'},
+  {type:'classify', word:'река', answer:'Нарицательное'},
+  {type:'classify', word:'Россия', answer:'Собственное'},
+  {type:'classify', word:'страна', answer:'Нарицательное'},
+  {type:'classify', word:'Барсик', answer:'Собственное'},
+  {type:'classify', word:'щенок', answer:'Нарицательное'},
+  {type:'classify', word:'Марс', answer:'Собственное'},
+  {type:'classify', word:'планета', answer:'Нарицательное'},
+  {type:'classify', word:'«Мурзилка»', answer:'Собственное'},
+  {type:'classify', word:'журнал', answer:'Нарицательное'},
+  {type:'choice', question:'Как правильно написать кличку котёнка?', options:['барсик','Барсик'], answer:'Барсик'},
+  {type:'choice', question:'Как правильно написать название города?', options:['новосибирск','Новосибирск'], answer:'Новосибирск'},
+  {type:'choice', question:'Как правильно написать имя девочки?', options:['настя','Настя'], answer:'Настя'},
+  {type:'choice', question:'Как правильно написать обычное слово «река»?', options:['Река','река'], answer:'река'},
+];
+
+let quizStarted = false;
+let order = [];
+let current = 0;
+let score = 0;
+let livesLeft = 3;
+const TOTAL_Q = 10;
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function startQuiz(){
+  quizStarted = true;
+  order = shuffle(QUESTIONS).slice(0, TOTAL_Q);
+  current = 0;
+  score = 0;
+  livesLeft = 3;
+  document.getElementById('resultScreen').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'flex';
+  updateHUD();
+  renderQuestion();
+}
+
+function updateHUD(){
+  document.getElementById('scoreBadge').textContent = score + ' / ' + TOTAL_Q;
+  document.getElementById('progressFill').style.width = (current/TOTAL_Q*100) + '%';
+  document.getElementById('lives').textContent = '❤️'.repeat(livesLeft) + '🖤'.repeat(3-livesLeft);
+}
+
+function renderQuestion(){
+  const q = order[current];
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('nextBtn');
+  feedback.textContent = '';
+  feedback.className = 'feedback';
+  nextBtn.style.display = 'none';
+  document.getElementById('quizCat').textContent = '🐱';
+
+  let opts, answer, questionText, wordText;
+
+  if(q.type === 'classify'){
+    questionText = 'Это слово нарицательное или собственное?';
+    wordText = q.word;
+    opts = shuffle(['Нарицательное','Собственное']);
+    answer = q.answer;
+  } else {
+    questionText = q.question;
+    wordText = '';
+    opts = shuffle(q.options);
+    answer = q.answer;
+  }
+
+  document.getElementById('quizQuestion').textContent = questionText;
+  document.getElementById('quizWord').textContent = wordText;
+  document.getElementById('quizWord').style.display = wordText ? 'inline-block' : 'none';
+
+  const optionsDiv = document.getElementById('options');
+  optionsDiv.innerHTML = '';
+  opts.forEach(optText => {
+    const btn = document.createElement('button');
+    btn.textContent = optText;
+    btn.onclick = () => checkAnswer(btn, optText, answer);
+    optionsDiv.appendChild(btn);
+  });
+
+  updateHUD();
+}
+
+function checkAnswer(btn, chosen, answer){
+  const buttons = document.querySelectorAll('#options button');
+  buttons.forEach(b => b.disabled = true);
+  const feedback = document.getElementById('feedback');
+  const nextBtn = document.getElementById('nextBtn');
+  const cat = document.getElementById('quizCat');
+
+  if(chosen === answer){
+    btn.classList.add('correct');
+    score++;
+    feedback.textContent = 'Мяу-у, верно! 🐾';
+    feedback.className = 'feedback ok';
+    cat.textContent = '😻';
+  } else {
+    btn.classList.add('wrong');
+    livesLeft = Math.max(0, livesLeft-1);
+    buttons.forEach(b => { if(b.textContent === answer) b.classList.add('correct'); });
+    feedback.textContent = 'Мур... не совсем, правильно: ' + answer;
+    feedback.className = 'feedback bad';
+    cat.textContent = '🙀';
+  }
+
+  updateHUD();
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= order.length || livesLeft <= 0){
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishQuiz(){
+  document.getElementById('quizArea').style.display = 'none';
+  const resultScreen = document.getElementById('resultScreen');
+  resultScreen.style.display = 'block';
+
+  document.getElementById('progressFill').style.width = '100%';
+
+  const percent = score / order.length;
+  let cat, title, text;
+  if(livesLeft <= 0){
+    cat = '🙀'; title = 'Жизни закончились!';
+    text = 'Не расстраивайся, изучи правило ещё раз и попробуй снова!';
+  } else if(percent === 1){
+    cat = '😻'; title = 'Мурррчащий результат!';
+    text = 'Ты набрал(а) ' + score + ' из ' + order.length + '. Полный мяу-успех!';
+  } else if(percent >= 0.7){
+    cat = '😺'; title = 'Отличный улов!';
+    text = 'Ты набрал(а) ' + score + ' из ' + order.length + '. Совсем чуть-чуть до идеала!';
+  } else if(percent >= 0.4){
+    cat = '😼'; title = 'Неплохо, но можно лучше';
+    text = 'Ты набрал(а) ' + score + ' из ' + order.length + '. Загляни в раздел «Учёба»!';
+  } else {
+    cat = '😿'; title = 'Нужно потренироваться';
+    text = 'Ты набрал(а) ' + score + ' из ' + order.length + '. Повтори правило и попробуй ещё раз!';
+  }
+  document.getElementById('resultCat').textContent = cat;
+  document.getElementById('resultTitle').textContent = title;
+  document.getElementById('resultText').textContent = text;
+}
+</script>
+
+</body>
+</html>
